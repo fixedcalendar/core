@@ -22,9 +22,20 @@ ifcToGregorian({ year: 2026, month: 8, day: 4, special: null });
 // { year: 2026, month: 7, day: 19 }
 ```
 
-The package also exports month names in English and Spanish, leap-year
-validation, and IFC weekday names. Functions that accept a language use
-English by default.
+The package also exports locale modules for month names, special days, and IFC
+weekday names. English is the default and Spanish is included:
+
+```ts
+import { es, getLocale, ifcWeekday } from "@fixedcalendar/core";
+
+getLocale().months[0]; // "January"
+ifcWeekday(2, null, es); // "lunes"
+```
+
+Applications can provide their own object matching `IFCLocale`, so adding a
+language does not require changing the calendar algorithms. The legacy
+`MONTHS_EN`, `MONTHS_ES`, and `ifcWeekday(..., "en" | "es")` APIs remain
+available for compatibility.
 
 ## Calendar conventions
 
