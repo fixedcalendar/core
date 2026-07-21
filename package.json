@@ -1,0 +1,49 @@
+{
+  "name": "@fixedcalendar/core",
+  "version": "0.1.0",
+  "description": "TypeScript utilities for the International Fixed Calendar",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "prepack": "npm run test && npm run build"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fixedcalendar/core.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fixedcalendar/core/issues"
+  },
+  "homepage": "https://fixedcalendar.org",
+  "keywords": [
+    "calendar",
+    "international-fixed-calendar",
+    "date",
+    "typescript"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
