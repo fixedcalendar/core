@@ -6,6 +6,8 @@ import {
   ifcWeekday,
   isLeapYear,
   getLocale,
+  en,
+  es,
 } from "../src/index.ts";
 
 function roundTrip(year: number, month: number, day: number): void {
@@ -45,9 +47,9 @@ test("converts intercalary days", () => {
 
 test("returns fixed weekdays", () => {
   assert.equal(ifcWeekday(1, null), "Sunday");
-  assert.equal(ifcWeekday(1, null, "en"), "Sunday");
-  assert.equal(ifcWeekday(28, null, "es"), "sábado");
-  assert.equal(ifcWeekday(null, "year-day", "en"), "Outside the week");
+  assert.equal(ifcWeekday(1, null, en), "Sunday");
+  assert.equal(ifcWeekday(28, null, es), "sábado");
+  assert.equal(ifcWeekday(null, "year-day", en), "Outside the week");
   assert.equal(getLocale().months[0], "January");
   assert.equal(getLocale("es").specialDays.yearDay, "Día del año");
   assert.equal(ifcWeekday(2, null, {
