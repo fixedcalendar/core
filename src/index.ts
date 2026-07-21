@@ -1,12 +1,7 @@
-import { en, es, getLocale, type IFCLocale, type SupportedLocale } from "./locales/index.ts";
+import { en, type IFCLocale } from "./locales/index.ts";
 
 export { en, es, getLocale, locales } from "./locales/index.ts";
 export type { IFCLocale, SupportedLocale } from "./locales/index.ts";
-
-/** @deprecated Use `en.months` instead. */
-export const MONTHS_EN = en.months;
-/** @deprecated Use `es.months` instead. */
-export const MONTHS_ES = es.months;
 
 export type IFCSpecialDay = "leap-day" | "year-day";
 
@@ -95,17 +90,16 @@ export function ifcToGregorian(input: IFCDate): GregorianDate {
 export function ifcWeekday(
   day: number | null,
   special: IFCDate["special"],
-  locale: SupportedLocale | IFCLocale = "en",
+  locale: IFCLocale = en,
 ): string {
-  const messages = typeof locale === "string" ? getLocale(locale) : locale;
   if (special) {
-    return messages.specialDays.outsideWeek;
+    return locale.specialDays.outsideWeek;
   }
   if (!Number.isInteger(day) || day === null || day < 1 || day > 28) {
     throw new RangeError("Invalid IFC day");
   }
 
-  return messages.weekdays[(day - 1) % 7];
+  return locale.weekdays[(day - 1) % 7];
 }
 
 function assertYear(year: number): void {

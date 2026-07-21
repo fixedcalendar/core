@@ -33,9 +33,9 @@ ifcWeekday(2, null, es); // "lunes"
 ```
 
 Applications can provide their own object matching `IFCLocale`, so adding a
-language does not require changing the calendar algorithms. The legacy
-`MONTHS_EN`, `MONTHS_ES`, and `ifcWeekday(..., "en" | "es")` APIs remain
-available for compatibility.
+language does not require changing the calendar algorithms. Locale-aware
+functions accept locale objects rather than language codes, keeping the
+calendar engine independent from language discovery and application state.
 
 ## Calendar conventions
 
