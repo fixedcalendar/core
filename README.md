@@ -169,6 +169,11 @@ npm run build
 The test suite round-trips every Gregorian date from 1900 through 2200 across
 conversion, parsing, formatting, adapters, and arithmetic.
 
+It also consumes the versioned conformance vectors from
+[`fixedcalendar/specification`](https://github.com/fixedcalendar/specification).
+This keeps the TypeScript implementation aligned with the same language-neutral
+contract that future Python, Java, Rust, Swift, and .NET implementations can use.
+
 ## License
 
 [MIT](LICENSE)
