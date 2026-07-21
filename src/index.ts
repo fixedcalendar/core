@@ -1,12 +1,12 @@
-export const MONTHS_ES = [
-  "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Sol",
-  "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre",
-] as const;
+import { en, es, getLocale, type IFCLocale, type SupportedLocale } from "./locales/index.ts";
 
-export const MONTHS_EN = [
-  "January", "February", "March", "April", "May", "June", "Sol",
-  "July", "August", "September", "October", "November", "December",
-] as const;
+export { en, es, getLocale, locales } from "./locales/index.ts";
+export type { IFCLocale, SupportedLocale } from "./locales/index.ts";
+
+/** @deprecated Use `en.months` instead. */
+export const MONTHS_EN = en.months;
+/** @deprecated Use `es.months` instead. */
+export const MONTHS_ES = es.months;
 
 export type IFCSpecialDay = "leap-day" | "year-day";
 
@@ -95,20 +95,17 @@ export function ifcToGregorian(input: IFCDate): GregorianDate {
 export function ifcWeekday(
   day: number | null,
   special: IFCDate["special"],
-  language: "es" | "en" = "en",
+  locale: SupportedLocale | IFCLocale = "en",
 ): string {
+  const messages = typeof locale === "string" ? getLocale(locale) : locale;
   if (special) {
-    return language === "es" ? "Fuera de la semana" : "Outside the week";
+    return messages.specialDays.outsideWeek;
   }
   if (!Number.isInteger(day) || day === null || day < 1 || day > 28) {
     throw new RangeError("Invalid IFC day");
   }
 
-  const names = language === "es"
-    ? ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"]
-    : ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-
-  return names[(day - 1) % 7];
+  return messages.weekdays[(day - 1) % 7];
 }
 
 function assertYear(year: number): void {
