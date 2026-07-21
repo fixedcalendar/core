@@ -1,6 +1,6 @@
 {
   "name": "@fixedcalendar/core",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "TypeScript utilities for the International Fixed Calendar",
   "license": "MIT",
   "type": "module",

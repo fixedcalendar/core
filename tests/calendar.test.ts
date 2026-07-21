@@ -51,12 +51,19 @@ test("returns fixed weekdays", () => {
   assert.equal(ifcWeekday(28, null, es), "sábado");
   assert.equal(ifcWeekday(null, "year-day", en), "Outside the week");
   assert.equal(getLocale().months[0], "January");
-  assert.equal(getLocale("es").specialDays.yearDay, "Día del año");
+  assert.equal(getLocale("es").specialDays.yearDay.long, "Día del año");
   assert.equal(ifcWeekday(2, null, {
     code: "test",
     months: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"],
+    monthsShort: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13"],
     weekdays: ["d1", "d2", "d3", "d4", "d5", "d6", "d7"],
-    specialDays: { leapDay: "leap", yearDay: "year", outsideWeek: "outside" },
+    weekdaysShort: ["1", "2", "3", "4", "5", "6", "7"],
+    specialDays: {
+      leapDay: { long: "leap", short: "l" },
+      yearDay: { long: "year", short: "y" },
+      outsideWeek: "outside",
+    },
+    formats: { short: "{day}", long: "{day}", special: "{special}" },
   }), "d2");
 });
 
