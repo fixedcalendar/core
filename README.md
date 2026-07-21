@@ -22,8 +22,9 @@ ifcToGregorian({ year: 2026, month: 8, day: 4, special: null });
 // { year: 2026, month: 7, day: 19 }
 ```
 
-The package also exports month names in Spanish and English, leap-year
-validation, and IFC weekday names.
+The package also exports month names in English and Spanish, leap-year
+validation, and IFC weekday names. Functions that accept a language use
+English by default.
 
 ## Calendar conventions
 

@@ -43,6 +43,7 @@ test("converts intercalary days", () => {
 });
 
 test("returns fixed weekdays", () => {
+  assert.equal(ifcWeekday(1, null), "Sunday");
   assert.equal(ifcWeekday(1, null, "en"), "Sunday");
   assert.equal(ifcWeekday(28, null, "es"), "sábado");
   assert.equal(ifcWeekday(null, "year-day", "en"), "Outside the week");
