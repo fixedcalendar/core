@@ -1,8 +1,8 @@
 # @fixedcalendar/core
 
-Utilities for converting dates between the Gregorian calendar and the
-International Fixed Calendar. The package has no runtime dependencies and
-works in browsers and Node.js.
+Typed, dependency-free utilities for the International Fixed Calendar (IFC).
+Convert, parse, format, validate, compare, and generate calendar data in
+browsers and Node.js.
 
 ## Install
 
@@ -10,7 +10,7 @@ works in browsers and Node.js.
 npm install @fixedcalendar/core
 ```
 
-## Usage
+## Convert dates
 
 ```ts
 import { gregorianToIFC, ifcToGregorian } from "@fixedcalendar/core";
@@ -22,20 +22,133 @@ ifcToGregorian({ year: 2026, month: 8, day: 4, special: null });
 // { year: 2026, month: 7, day: 19 }
 ```
 
-The package also exports locale modules for month names, special days, and IFC
-weekday names. English is the default and Spanish is included:
+## Parse and format
 
 ```ts
-import { es, getLocale, ifcWeekday } from "@fixedcalendar/core";
+import { es, formatIFC, parseIFC } from "@fixedcalendar/core";
 
-getLocale().months[0]; // "January"
+const date = parseIFC("IFC:2026-07-01");
+
+formatIFC(date);                         // "IFC:2026-07-01"
+formatIFC(date, { style: "short" });     // "Sun Sol 1 2026"
+formatIFC(date, { style: "long", locale: es });
+// "domingo 1 de Sol de 2026"
+```
+
+The canonical text representation uses day 29 for intercalary days:
+
+```text
+IFC:2024-06-29  Leap Day
+IFC:2026-13-29  Year Day
+```
+
+Internally, intercalary dates remain explicit typed values with `special` set
+and `month`/`day` set to `null`.
+
+## JavaScript Date and ISO adapters
+
+```ts
+import { fromDate, fromISOString, toDate, toISOString } from "@fixedcalendar/core";
+
+fromISOString("2026-06-18");
+fromDate(new Date("2026-06-18T12:00:00Z"));
+
+toISOString({ year: 2026, month: 7, day: 1, special: null });
+// "2026-06-18"
+
+toDate({ year: 2026, month: 7, day: 1, special: null });
+// Date at UTC midnight
+```
+
+`Date` adapters use UTC by default. Pass `{ timeZone: "local" }` when local
+calendar fields are explicitly required.
+
+## Validate
+
+```ts
+import { isValidGregorianDate, isValidIFCDate } from "@fixedcalendar/core";
+
+isValidGregorianDate({ year: 2024, month: 2, day: 29 }); // true
+isValidIFCDate({ year: 2026, month: 7, day: 29, special: null }); // false
+```
+
+Assertion variants `assertValidGregorianDate` and `assertValidIFCDate` throw a
+`RangeError` and are useful at API boundaries.
+
+## Calendar information
+
+```ts
+import {
+  getIFCDayOfYear,
+  getIFCWeekOfMonth,
+  getIFCWeekOfYear,
+  getIFCWeekdayIndex,
+} from "@fixedcalendar/core";
+
+getIFCWeekdayIndex({ year: 2026, month: 7, day: 1, special: null }); // 0
+getIFCWeekOfMonth({ year: 2026, month: 7, day: 21, special: null }); // 3
+getIFCWeekOfYear({ year: 2026, month: 7, day: 21, special: null });  // 27
+getIFCDayOfYear({ year: 2026, month: 7, day: 1, special: null });   // 169
+```
+
+Intercalary days return `null` for week and weekday values because they sit
+outside the weekly cycle.
+
+## Arithmetic and comparison
+
+```ts
+import {
+  addIFCDays,
+  compareIFCDates,
+  differenceInDays,
+  isBeforeIFC,
+  subtractIFCDays,
+} from "@fixedcalendar/core";
+
+const next = addIFCDays({ year: 2024, month: 6, day: 28, special: null }, 1);
+// { year: 2024, month: null, day: null, special: "leap-day" }
+
+subtractIFCDays(next, 1);
+differenceInDays(next, { year: 2024, month: 6, day: 28, special: null }); // 1
+compareIFCDates(next, next); // 0
+isBeforeIFC(next, addIFCDays(next, 1)); // true
+```
+
+All operations are immutable.
+
+## Generate data for calendars and charts
+
+```ts
+import { es, getIFCMonth, getIFCYear } from "@fixedcalendar/core";
+
+const sol = getIFCMonth(2026, 7, es);
+sol.name;         // "Sol"
+sol.days.length;  // 28
+sol.weeks.length; // 4
+
+const year = getIFCYear(2026, es);
+year.months.length;          // 13
+year.intercalaryDays.length; // 1
+```
+
+These structures are intentionally presentation-agnostic and form the data
+foundation for future `@fixedcalendar/charts` and `@fixedcalendar/react`
+packages.
+
+## Locales
+
+English is the default locale and Spanish is included. Locale objects contain
+full and abbreviated month and weekday names, special-day labels, and format
+patterns.
+
+```ts
+import { es, ifcWeekday, type IFCLocale } from "@fixedcalendar/core";
+
 ifcWeekday(2, null, es); // "lunes"
 ```
 
-Applications can provide their own object matching `IFCLocale`, so adding a
-language does not require changing the calendar algorithms. Locale-aware
-functions accept locale objects rather than language codes, keeping the
-calendar engine independent from language discovery and application state.
+Applications can provide their own object matching `IFCLocale`; calendar
+algorithms remain independent from language discovery and application state.
 
 ## Calendar conventions
 
@@ -52,6 +165,9 @@ npm install
 npm test
 npm run build
 ```
+
+The test suite round-trips every Gregorian date from 1900 through 2200 across
+conversion, parsing, formatting, adapters, and arithmetic.
 
 ## License
 
