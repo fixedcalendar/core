@@ -95,7 +95,7 @@ export function ifcToGregorian(input: IFCDate): GregorianDate {
 export function ifcWeekday(
   day: number | null,
   special: IFCDate["special"],
-  language: "es" | "en" = "es",
+  language: "es" | "en" = "en",
 ): string {
   if (special) {
     return language === "es" ? "Fuera de la semana" : "Outside the week";
