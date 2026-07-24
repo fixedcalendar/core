@@ -10,6 +10,9 @@ browsers and Node.js.
 npm install @fixedcalendar/core
 ```
 
+See the [complete API reference](docs/API.md) for every public function, class,
+method, type, error rule, and intercalary-day behavior.
+
 ## Convert dates
 
 ```ts
@@ -115,6 +118,34 @@ isBeforeIFC(next, addIFCDays(next, 1)); // true
 ```
 
 All operations are immutable.
+
+## Date-like API
+
+```ts
+import { FixedDate } from "@fixedcalendar/core";
+
+const date = new FixedDate("IFC:2026-07-01");
+date.getFullYear(); // 2026
+date.getMonth();    // 6 (zero-based, like Date)
+date.getDate();     // 1
+date.getDay();      // 0; null on Leap Day and Year Day
+
+date.addDays(7).toIFCString();       // "IFC:2026-07-08"
+date.subtractMonths(1).toIFCString(); // "IFC:2026-06-01"
+date.addYears(1).toISOString();       // Gregorian ISO date
+date.differenceInDays("IFC:2026-06-28"); // 1
+```
+
+`addDays`, `subtractDays`, `addMonths`, `subtractMonths`, `addYears`, and
+`subtractYears` return new instances. Their functional equivalents are also
+exported as `addIFCDays`, `subtractIFCDays`, `addIFCMonths`,
+`subtractIFCMonths`, `addIFCYears`, and `subtractIFCYears`. Month arithmetic is
+undefined for intercalary days and moving Leap Day to a common year throws a
+`RangeError`.
+
+`differenceInDays(other)` returns signed complete calendar days, while
+`differenceInMilliseconds(other)` mirrors subtracting JavaScript `Date`
+timestamps. A positive result means the instance occurs after `other`.
 
 ## Generate data for calendars and charts
 

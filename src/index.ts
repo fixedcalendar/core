@@ -37,11 +37,16 @@ export {
 } from "./derived.ts";
 export {
   addIFCDays,
+  addIFCMonths,
+  addIFCYears,
   compareIFCDates,
   differenceInDays,
   isAfterIFC,
   isBeforeIFC,
   isSameIFCDate,
   subtractIFCDays,
+  subtractIFCMonths,
+  subtractIFCYears,
 } from "./arithmetic.ts";
 export { getIFCMonth, getIFCYear } from "./calendar.ts";
+export { FixedDate, type FixedDateInput } from "./fixed-date.ts";

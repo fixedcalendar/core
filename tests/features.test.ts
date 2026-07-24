@@ -6,6 +6,7 @@ import {
   compareIFCDates,
   differenceInDays,
   es,
+  FixedDate,
   formatIFC,
   fromDate,
   fromISOString,
@@ -22,6 +23,8 @@ import {
   isValidIFCDate,
   parseIFC,
   subtractIFCDays,
+  subtractIFCMonths,
+  subtractIFCYears,
   toDate,
   toISOString,
   type IFCDate,
@@ -96,6 +99,39 @@ test("supports immutable date arithmetic and comparison", () => {
   assert.equal(isBeforeIFC(solOne, addIFCDays(solOne, 1)), true);
   assert.equal(isAfterIFC(solOne, addIFCDays(solOne, -1)), true);
   assert.equal(isSameIFCDate(solOne, { ...solOne }), true);
+});
+
+test("adds and subtracts IFC months and years", () => {
+  assert.deepEqual(subtractIFCMonths(solOne, 7), {
+    year: 2025, month: 13, day: 1, special: null,
+  });
+  assert.deepEqual(subtractIFCYears(solOne, 2), { ...solOne, year: 2024 });
+  assert.throws(() => subtractIFCMonths(leapDay, 1), RangeError);
+  assert.throws(() => subtractIFCYears(leapDay, 1), RangeError);
+});
+
+test("provides a Date-like FixedDate API", () => {
+  const date = new FixedDate("IFC:2026-07-01");
+  assert.equal(date.getFullYear(), 2026);
+  assert.equal(date.getMonth(), 6);
+  assert.equal(date.getDate(), 1);
+  assert.equal(date.getDay(), 0);
+  assert.equal(date.toISOString(), "2026-06-18");
+  assert.equal(date.addDays(7).toIFCString(), "IFC:2026-07-08");
+  assert.equal(date.subtractMonths(1).toIFCString(), "IFC:2026-06-01");
+  assert.equal(date.addYears(1).toIFCString(), "IFC:2027-07-01");
+  assert.equal(date.differenceInDays("IFC:2026-06-28"), 1);
+  assert.equal(date.differenceInMilliseconds("IFC:2026-06-28"), 86_400_000);
+  assert.equal(date.toIFCString(), "IFC:2026-07-01");
+  assert.equal(new FixedDate(leapDay).getDay(), null);
+  assert.equal(JSON.stringify(date), '"IFC:2026-07-01"');
+
+  date.setDate(8);
+  assert.equal(date.toIFCString(), "IFC:2026-07-08");
+  date.setMonth(7);
+  assert.equal(date.toIFCString(), "IFC:2026-08-08");
+  date.setFullYear(2027);
+  assert.equal(date.toIFCString(), "IFC:2027-08-08");
 });
 
 test("generates month and year structures for visualizations", () => {
